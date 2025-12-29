@@ -1,0 +1,185 @@
+/* ----- база + темы ----- */
+:root {
+  --bg: #111;
+  --card: #222;
+  --text: #fff;
+  --accent: #ff6b6b;
+  --radius: 12px;
+  --transition: .3s ease;
+}
+body.light {
+  --bg: #f4f4f4;
+  --card: #fff;
+  --text: #111;
+  --accent: #e63946;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background var(--transition), color var(--transition);
+}
+header {
+  background: var(--card);
+  padding: 20px;
+  text-align: center;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+input, select, button {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  transition: .3s;
+}
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+button:hover {
+  filter: brightness(1.15);
+}
+#results {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+.movie {
+  width: 200px;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.movie:hover {
+  transform: translateY(-5px);
+}
+.movie img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.movie h3 {
+  padding: 10px;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* модалка */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+.modal-content {
+  background: var(--card);
+  margin: 5% auto;
+  padding: 25px;
+  width: 90%;
+  max-width: 700px;
+  border-radius: var(--radius);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-content img {
+  width: 220px;
+  border-radius: var(--radius);
+  float: left;
+  margin: 0 20px 15px 0;
+}
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+}
+#fav-btn {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+#fav-btn.faved {
+  background: #ffc107;
+  color: #111;
+}
+
+/* трейлер */
+#modal-trailer {
+  clear: both;
+  margin-top: 20px;
+}
+
+/* комментарии */
+.comments-section {
+  margin-top: 25px;
+}
+#comment-input {
+  width: 100%;
+  height: 80px;
+  resize: none;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+#comments-list {
+  list-style: none;
+  padding: 0;
+}
+#comments-list li {
+  background: var(--bg);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+}
+
+/* кнопки шапки */
+#fav-page-btn, #theme-toggle {
+  margin-left: 10px;
+}
+
+/* пагинация */
+#load-more {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+}
+
+/* адаптив */
+@media (max-width: 600px) {
+  .movie {
+    width: 45%;
+  }
+  .modal-content img {
+    width: 100%;
+    margin: 0 0 15px 0;
+  }
+}

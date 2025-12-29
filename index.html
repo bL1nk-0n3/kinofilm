@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КиноСайт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎬 КиноСайт</h1>
+    <nav>
+      <input type="text" id="search" placeholder="Поиск фильма...">
+      <select id="type"><option value="movie">Фильмы</option><option value="tv">Сериалы</option></select>
+      <select id="genre"><option value="">Все жанры</option></select>
+      <button onclick="loadMovies(1)">Найти</button>
+      <button id="fav-page-btn">❤ Моё избранное</button>
+      <button id="theme-toggle">🌓</button>
+    </nav>
+  </header>
+
+  <main id="results"></main>
+  <button id="load-more" style="display:block;margin:20px auto;">Показать ещё</button>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modal-title"></h2>
+      <img id="modal-poster" src="" alt="">
+      <p id="modal-overview"></p>
+      <p><strong>Дата выхода:</strong> <span id="modal-date"></span></p>
+      <p><strong>Рейтинг:</strong> <span id="modal-rating"></span> ⭐</p>
+      <button id="fav-btn">⭐ В избранное</button>
+
+      <!-- YouTube трейлер -->
+      <div id="modal-trailer"></div>
+
+      <!-- Комментарии -->
+      <section class="comments-section">
+        <h3>Комментарии</h3>
+        <textarea id="comment-input" placeholder="Ваш комментарий..."></textarea>
+        <button onclick="saveComment()">Отправить</button>
+        <ul id="comments-list"></ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
